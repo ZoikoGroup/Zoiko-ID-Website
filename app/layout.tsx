@@ -1,17 +1,12 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import {
-  DM_Serif_Display,
-  Geist,
-  Geist_Mono,
-  Manrope,
-} from "next/font/google";
+import { DM_Serif_Display, Geist, Geist_Mono, Manrope } from "next/font/google";
 
 import "./globals.css";
 
-import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import AssistantMount from "@/components/assistant/AssistantMount";
+import Navbar from "@/components/layout/navbar/Navbar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -38,8 +33,7 @@ const dmSerifDisplay = DM_Serif_Display({
 
 export const metadata: Metadata = {
   title: "Zoiko iD | Enterprise Identity & Access Infrastructure",
-  description:
-    "Global regulatory intelligence and continuous assurance.",
+  description: "Global regulatory intelligence and continuous assurance.",
   verification: {
     google: "-rvwBtrkzYnX1HM0_nunHvvfyCiieohbEWph_uM7qJg",
   },
@@ -57,11 +51,8 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${manrope.variable} ${dmSerifDisplay.variable} h-full antialiased`}
     >
       <body suppressHydrationWarning className="flex min-h-full flex-col">
-        <Header />
-
-        <main className="flex-1">
-          {children}
-        </main>
+        <Navbar />
+        <main className="flex-1">{children}</main>
 
         <Footer />
 

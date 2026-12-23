@@ -40,7 +40,7 @@ export default function PerformanceSection() {
             ))}
           </ul>
 
-          <ButtonLink>View SLA details</ButtonLink>
+          <ButtonLink href="/availability-status">View SLA details</ButtonLink>
         </div>
 
         <div className="relative aspect-[528/500] w-full max-w-[528px] overflow-hidden rounded-3xl shadow-[0px_20px_48px_0px_rgba(0,0,0,0.15)] lg:shrink-0">

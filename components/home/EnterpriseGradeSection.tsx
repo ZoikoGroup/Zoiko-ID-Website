@@ -23,7 +23,7 @@ export default function EnterpriseGradeSection() {
             and AI agents. One trust model across your entire infrastructure.
           </p>
 
-          <ButtonLink>Explore now</ButtonLink>
+          <ButtonLink href="/enterprise">Explore now</ButtonLink>
         </div>
 
         <div className="relative aspect-[528/475] w-full overflow-hidden rounded-3xl shadow-[0px_12px_32px_0px_rgba(0,0,0,0.12)] lg:flex-1">
