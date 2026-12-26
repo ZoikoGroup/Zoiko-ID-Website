@@ -24,8 +24,10 @@ export default function FinalCtaSection() {
         </p>
 
         <div className="relative flex flex-wrap justify-center gap-4 pt-6">
-          <ButtonLink>Start free trial</ButtonLink>
-          <ButtonLink variant="secondary">Schedule demo</ButtonLink>
+          <ButtonLink href="/quickstarts">Start free trial</ButtonLink>
+          <ButtonLink href="/talk-to-sales" variant="secondary">
+            Schedule demo
+          </ButtonLink>
         </div>
       </div>
     </section>
