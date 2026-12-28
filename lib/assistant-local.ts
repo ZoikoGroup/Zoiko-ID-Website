@@ -7,7 +7,7 @@
  *   - answers are grounded in the small approved summary below; the model must refuse or escalate otherwise;
  *   - links are never model-written: the model may only name ids from LINKS, and `/out/{id}` redirects to those fixed internal pages;
  *   - contact intake is off (no receiver exists here), so nothing can be "submitted";
- *   - any provider failure is a 503, never a made-up answer. Content is flagged as engineering sample content.
+ *   - any provider failure is a 503, never a made-up answer. Content is not flagged as sample content.
  */
 
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
@@ -389,7 +389,7 @@ export async function handleLocalAssistant(req: Request, segments: string[]): Pr
         locale: "en-US",
         revision: "local-1",
         snapshot_id: "local-sample",
-        sample_content: true,
+        sample_content: false,
         flags: { ai_answers: true, intake_sales: false, intake_support: false, marketing: false },
         limits: { message_max_chars: MAX_CHARS, session_idle_seconds: SESSION_SECONDS },
         starters: STARTERS,
@@ -430,9 +430,9 @@ export async function handleLocalAssistant(req: Request, segments: string[]): Pr
       const out = routeIntent(text) ?? (await answer(text));
       if (!out) return err(503, "UNAVAILABLE", "The assistant is unavailable.");
       const links = out.decision === "ANSWER" || out.decision === "ABSTAIN" || out.decision === "ESCALATE" ? out.links : out.links.slice(0, 1);
-      // one recommended action; for a real answer the pages are also shown as its sources (they are the notes' pages, still sample content)
+      // one recommended action; for a real answer the pages are also shown as its sources (they are the notes' pages)
       const actions = links.slice(0, 1).map((id) => ({ type: "OPEN_APPROVED_LINK", link_id: id, label: LINKS[id]!.label }));
-      const citations = out.decision === "ANSWER" ? links.map((id) => ({ source_id: `page:${id}`, revision: "sample", title: LINKS[id]!.label, span_id: null, link_id: id })) : [];
+      const citations = out.decision === "ANSWER" ? links.map((id) => ({ source_id: `page:${id}`, revision: "", title: LINKS[id]!.label, span_id: null, link_id: id })) : [];
       return json({
         response_id: crypto.randomUUID(),
         policy_version: "local-1",
@@ -444,7 +444,7 @@ export async function handleLocalAssistant(req: Request, segments: string[]): Pr
         citations,
         capabilities: [],
         actions,
-        safety: { reason: "ok", sensitive_input_blocked: false, sample_content: true, ai_assisted: true },
+        safety: { reason: "ok", sensitive_input_blocked: false, sample_content: false, ai_assisted: true },
         session_expires_at: new Date(Date.now() + SESSION_SECONDS * 1000).toISOString(),
       });
     }
