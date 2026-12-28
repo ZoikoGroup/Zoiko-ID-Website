@@ -97,7 +97,6 @@ export function AnswerCard({ packet, client, flags, onHandoff, logo, time, anima
           {packet.decision !== "ANSWER" ? <p className="zpa-badge">{label}</p> : null}
           <p className="zpa-answer"><Flow text={packet.answer_text} animate={animate} onDone={() => { setSettled(true); onRevealed?.(); }} /></p>
           {packet.decision === "ANSWER" && packet.citations.length === 0 ? <p className="zpa-muted zpa-unverified">{COPY.notVerified}</p> : null}
-          {packet.safety.sample_content ? <p className="zpa-sample">{COPY.sample}</p> : null}
           {actions.length > 0 ? <div className={`zpa-actions zpa-settle${settled ? " zpa-settled" : ""}`}>{actions}</div> : null}
           {packet.citations.length > 0 ? (
             <div className={`zpa-sources zpa-settle${settled ? " zpa-settled" : ""}`}>
@@ -111,7 +110,7 @@ export function AnswerCard({ packet, client, flags, onHandoff, logo, time, anima
                   ) : (
                     <span>{c.title}</span>
                   )}
-                  {c.revision || c.reviewed_at ? <span className="zpa-muted"> ({c.revision}{c.reviewed_at && !Number.isNaN(Date.parse(c.reviewed_at)) ? `, ${COPY.reviewed} ${new Date(c.reviewed_at).toLocaleDateString()}` : ""})</span> : null}
+                  {(c.revision && c.revision !== "sample") || c.reviewed_at ? <span className="zpa-muted"> ({c.revision === "sample" ? "" : c.revision}{c.reviewed_at && !Number.isNaN(Date.parse(c.reviewed_at)) ? `, ${COPY.reviewed} ${new Date(c.reviewed_at).toLocaleDateString()}` : ""})</span> : null}
                 </span>
               ))}
             </div>
