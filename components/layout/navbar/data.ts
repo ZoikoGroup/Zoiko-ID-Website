@@ -117,7 +117,7 @@ export const menus: Menu[] = [
             "Developer overview|/overview",
             "Documentation|/documentation",
             "API reference|/api-reference",
-            "SDKs & libraries",
+            "SDKs & libraries|/docs#api-sdk",
           ),
           col(
             "Quickstarts|/quickstarts",
@@ -138,7 +138,7 @@ export const menus: Menu[] = [
           col(
             "API errors & troubleshooting",
             "Changelog|/changelog",
-            "Developer support",
+            "Developer support|/help-support",
           ),
         ],
       },
@@ -224,7 +224,7 @@ export const menus: Menu[] = [
           col(
             "Security advisories|/security-advisories",
             "Responsible disclosure",
-            "Security contact",
+            "Security contact|/security-contact",
           ),
         ],
       },
@@ -235,14 +235,14 @@ export const menus: Menu[] = [
           col(
             "Privacy architecture|/trust-assurance-privacy",
             "Data residency",
-            "Data retention & deletion",
+            "Data retention & deletion|/privacy-notice",
             "Compliance & standards|/assurance-compliance-standards",
           ),
           col(
             "Assurance evidence",
             "Subprocessors",
-            "Responsible AI",
-            "Accessibility",
+            "Responsible AI|/responsible-ai-agent-governance",
+            "Accessibility|/accessibility",
           ),
         ],
       },
@@ -279,11 +279,11 @@ export const menus: Menu[] = [
         heading: "Customer enablement",
         cols: [
           col(
-            "Help Center",
+            "Help Center|/help-support",
             "Product training & tutorials",
             "Frequently asked questions",
             "Customer stories",
-            "Contact support",
+            "Contact support|/help-support",
           ),
         ],
       },
@@ -291,11 +291,11 @@ export const menus: Menu[] = [
         heading: "Company",
         cols: [
           col(
-            "About Zoiko iD",
-            "Zoiko Tech Inc.",
-            "Careers",
-            "Media & press",
-            "Contact us",
+            "About Zoiko iD|/about-us",
+            "Zoiko Tech Inc.|/zoiko-tech-inc",
+            "Careers|/careers",
+            "Media & press|/media-press",
+            "Contact us|/contact",
             "*Explore all resources",
           ),
         ],
