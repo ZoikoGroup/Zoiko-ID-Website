@@ -39,13 +39,9 @@ function copyFor(path: string): Record<string, string> {
 }
 
 function Mark() {
-  return (
-    <svg viewBox="0 0 32 32" aria-hidden width="32" height="32">
-      <rect width="32" height="32" rx="8" fill="#6b66e8" />
-      <path d="M9 10.5h14l-10.5 11H23" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="23.5" cy="10.5" r="1.6" fill="#c7c5f7" />
-    </svg>
-  );
+  // the same keyhole mark as the favicon (app/icon.png), sized for the widget
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src="/assistant-icon.png" alt="" width={128} height={128} />;
 }
 
 export default function AssistantMount() {

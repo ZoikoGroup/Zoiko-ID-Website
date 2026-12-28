@@ -111,7 +111,7 @@ export function AnswerCard({ packet, client, flags, onHandoff, logo, time, anima
                   ) : (
                     <span>{c.title}</span>
                   )}
-                  <span className="zpa-muted"> ({c.revision}{c.reviewed_at && !Number.isNaN(Date.parse(c.reviewed_at)) ? `, ${COPY.reviewed} ${new Date(c.reviewed_at).toLocaleDateString()}` : ""})</span>
+                  {c.revision || c.reviewed_at ? <span className="zpa-muted"> ({c.revision}{c.reviewed_at && !Number.isNaN(Date.parse(c.reviewed_at)) ? `, ${COPY.reviewed} ${new Date(c.reviewed_at).toLocaleDateString()}` : ""})</span> : null}
                 </span>
               ))}
             </div>
