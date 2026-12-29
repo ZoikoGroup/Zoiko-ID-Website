@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
-import { menus } from "./data";
+import { menus, pricingLink, utilityLinks } from "./data";
 
 const collapse = {
   hidden: { height: 0, opacity: 0 },
@@ -15,7 +15,7 @@ export default function MobileMenu() {
   const [open, setOpen] = useState<string | null>(null);
 
   return (
-    <div className="max-h-[calc(100dvh-80px)] overflow-y-auto border-t border-[#dde4ee] bg-white px-5 pb-6">
+    <div className="max-h-[calc(100dvh-64px)] overflow-y-auto border-t border-[#dde4ee] bg-white px-5 pb-6">
       {menus.map((menu) => (
         <div key={menu.label} className="border-b border-[#dde4ee]">
           <button
@@ -69,15 +69,22 @@ export default function MobileMenu() {
           </AnimatePresence>
         </div>
       ))}
-      <Link href="/documentation" className="block py-3">
-        Docs
+      <Link
+        href={pricingLink.href}
+        className="block border-b border-[#dde4ee] py-3.5 text-base font-medium"
+      >
+        {pricingLink.label}
       </Link>
-      <Link href="#" className="block py-3">
-        Sign in
-      </Link>
+      <div className="grid grid-cols-2 gap-x-4 py-2 text-sm">
+        {Object.values(utilityLinks).map((link) => (
+          <Link key={link.label} href={link.href} className="py-2.5">
+            {link.label}
+          </Link>
+        ))}
+      </div>
       <Link
         href="/talk-to-an-expert"
-        className="mt-2 block rounded-lg bg-[#2563eb] py-3 text-center font-semibold text-white"
+        className="mt-2 block rounded-lg bg-[#0ceef2] py-3 text-center font-bold text-[#04152b]"
       >
         Talk to an expert
       </Link>
