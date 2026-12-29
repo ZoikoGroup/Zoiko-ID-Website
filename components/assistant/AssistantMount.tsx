@@ -39,9 +39,9 @@ function copyFor(path: string): Record<string, string> {
 }
 
 function Mark() {
-  // the ZoikoID wordmark, sized the same way as the platform chatbot (its ZoikoMark component)
+  // the ZID mark, the same artwork as the favicon and the platform chatbot
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src="/assistant-logo.png" alt="" aria-hidden className="h-8 w-auto shrink-0" />;
+  return <img src="/assistant-zid.png" alt="" aria-hidden className="h-full w-full" />;
 }
 
 export default function AssistantMount() {
