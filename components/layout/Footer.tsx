@@ -1,14 +1,84 @@
 import Image from "next/image";
 import Link from "next/link";
+import {
+  Award,
+  BookOpen,
+  Building2,
+  ChevronRight,
+  CodeXml,
+  Coins,
+  Database,
+  FileText,
+  Globe,
+  Headset,
+  IdCard,
+  Layers,
+  LockKeyhole,
+  MapPin,
+  Scale,
+  Search,
+  Settings,
+  ShieldCheck,
+  ShieldUser,
+  User,
+  Waypoints,
+  type LucideIcon,
+} from "lucide-react";
 
 type FooterColumn = {
   title: string;
+  icon: LucideIcon;
   links: string[];
 };
+
+// No verification pages exist yet, so these links fall back to "#"
+const verificationColumns: FooterColumn[] = [
+  {
+    title: "Individual verification",
+    icon: User,
+    links: [
+      "Identity verification (KYC)",
+      "ID document verification",
+      "Guided ID & selfie capture",
+      "Biometrics & liveness",
+    ],
+  },
+  {
+    title: "Business verification",
+    icon: Building2,
+    links: [
+      "Business verification (KYB)",
+      "Beneficial ownership & control",
+      "Corporate representative authority",
+      "Business credentials",
+    ],
+  },
+  {
+    title: "Credentials & digital trust",
+    icon: IdCard,
+    links: [
+      "Academic & professional credentials",
+      "Verifiable credentials",
+      "Reusable identity",
+      "Digital signing",
+    ],
+  },
+  {
+    title: "Risk & screening",
+    icon: Search,
+    links: [
+      "AML & sanctions screening",
+      "Fraud & risk signals",
+      "Ongoing monitoring",
+      "Manual review & decisions",
+    ],
+  },
+];
 
 const footerColumns: FooterColumn[] = [
   {
     title: "Platform",
+    icon: Layers,
     links: [
       "Platform overview",
       "APIs & Integrations",
@@ -18,6 +88,7 @@ const footerColumns: FooterColumn[] = [
   },
   {
     title: "Identity",
+    icon: User,
     links: [
       "Authentication & SSO",
       "Identity Verification",
@@ -27,6 +98,7 @@ const footerColumns: FooterColumn[] = [
   },
   {
     title: "Solutions Access",
+    icon: Database,
     links: [
       "B2B / SaaS Identity",
       "Verified Onboarding",
@@ -36,6 +108,7 @@ const footerColumns: FooterColumn[] = [
   },
   {
     title: "Solutions Delegation",
+    icon: Waypoints,
     links: [
       "AI Agent Security",
       "Regulated Services",
@@ -45,18 +118,22 @@ const footerColumns: FooterColumn[] = [
   },
   {
     title: "Developers",
+    icon: CodeXml,
     links: ["Developer overview", "Quickstarts", "API Reference", "SDKs"],
   },
   {
     title: "Integrate & Operate",
+    icon: Settings,
     links: ["Webhooks & Events", "Integrations", "Changelog", "Sandbox"],
   },
   {
     title: "Trust & Assurance",
+    icon: ShieldCheck,
     links: ["Security", "Privacy", "Trust Center", "Compliance & Standards"],
   },
   {
     title: "Security Operations",
+    icon: LockKeyhole,
     links: [
       "Availability / Status",
       "Security Advisories",
@@ -66,6 +143,7 @@ const footerColumns: FooterColumn[] = [
   },
   {
     title: "Resources Learn",
+    icon: BookOpen,
     links: [
       "Identity Guides",
       "Architecture Guides",
@@ -75,10 +153,12 @@ const footerColumns: FooterColumn[] = [
   },
   {
     title: "Resources Reference",
+    icon: FileText,
     links: ["Research", "FAQ", "Glossary", "Updates"],
   },
   {
     title: "Pricing & Enterprise",
+    icon: Coins,
     links: [
       "Pricing overview",
       "Enterprise",
@@ -88,18 +168,22 @@ const footerColumns: FooterColumn[] = [
   },
   {
     title: "Company",
+    icon: Building2,
     links: ["About Zoiko iD", "Zoiko Tech Inc.", "Careers", "Contact"],
   },
   {
     title: "Support & Accessibility",
+    icon: Headset,
     links: ["Help & Support", "Documentation", "Accessibility", "Sitemap"],
   },
   {
     title: "Legal & Privacy",
+    icon: Scale,
     links: ["Terms of Use", "Privacy Notice", "Cookie Notice", "Cookie Settings"],
   },
   {
     title: "Locations & Connect",
+    icon: MapPin,
     links: [
       "Headquarters",
       "Media / Press",
@@ -109,6 +193,7 @@ const footerColumns: FooterColumn[] = [
   },
   {
     title: "Authority & Trust",
+    icon: Award,
     links: [
       "Authorization & Delegated Authority",
       "Machine & Agent Identity",
@@ -172,44 +257,36 @@ const footerRoutes: Record<string, string> = {
   "Authorization & Delegated Authority": "/authorization-delegated-authority",
   "Machine & Agent Identity": "/machine-agent-identity",
   "Continuous Trust & Revocation": "/continuous-trust",
+  "Responsible AI & Agent Governance": "/responsible-ai-agent-governance",
+  "SDKs": "/docs#api-sdk",
 };
-
-// Extra bottom padding per column, from the Figma 4-column grid (desktop only)
-const columnPaddingBottom = [
-  "lg:pb-[86.44px]",
-  "lg:pb-[86.44px]",
-  "lg:pb-[43.22px]",
-  "lg:pb-[44.83px]",
-  "lg:pb-[86.44px]",
-  "lg:pb-[86.44px]",
-  "lg:pb-[64.83px]",
-  "lg:pb-[21.61px]",
-  "",
-  "lg:pb-[23.22px]",
-  "lg:pb-[21.61px]",
-  "lg:pb-[43.22px]",
-  "lg:pb-[23.22px]",
-  "lg:pb-[43.22px]",
-  "",
-  "",
-];
 
 const offices = [
   {
-    title: "Headquarters (United States)",
-    lines: ["1401 21st Street, Suite R Sacramento,", "CA 95811, USA"],
+    title: "Global Headquarters · United States",
+    lines: ["1401 21st Street, Suite R", "Sacramento, CA 95811, United States"],
   },
   {
-    title: "European Headquarters",
+    title: "European Headquarters · United Kingdom",
     lines: [
-      "167–169 Great Portland Street, 5th Floor,",
+      "167–169 Great Portland Street, 5th Floor",
       "London W1W 5PF, United Kingdom",
     ],
   },
   {
-    title: "India Office",
+    title: "Pan-African Headquarters · South Africa",
     lines: [
-      "No. 17, 2nd Floor, 7th Main Road Hoysala Nagar, Indiranagar, Bengaluru, Karnataka 560038, India",
+      "9th Floor, 5th Street, Sandhurst",
+      "Sandton, Johannesburg, Gauteng 2196,",
+      "South Africa",
+    ],
+  },
+  {
+    title: "Pan-Asian Headquarters · India",
+    lines: [
+      "17, 2nd Floor, 7th Main Road, II Stage",
+      "Hoysala Nagar, Indiranagar, Bengaluru North",
+      "Karnataka 560038, India",
     ],
   },
 ];
@@ -238,13 +315,21 @@ function LinkedInIcon() {
   );
 }
 
-function GitHubIcon() {
+function InstagramIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#FFFFFF" strokeWidth="1.5" aria-hidden="true">
+      <rect x="1" y="1" width="14" height="14" rx="4" />
+      <circle cx="8" cy="8" r="3.25" />
+      <circle cx="12" cy="4" r="0.9" fill="#FFFFFF" stroke="none" />
+    </svg>
+  );
+}
+
+function FacebookIcon() {
   return (
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
       <path
-        fillRule="evenodd"
-        clipRule="evenodd"
-        d="M8 0.2C3.58 0.2 0 3.78 0 8.2C0 11.74 2.29 14.73 5.47 15.79C5.87 15.86 6.02 15.62 6.02 15.41C6.02 15.22 6.01 14.59 6.01 13.92C4 14.29 3.48 13.43 3.32 12.98C3.23 12.75 2.84 12.04 2.5 11.85C2.22 11.7 1.82 11.33 2.49 11.32C3.12 11.31 3.57 11.9 3.72 12.14C4.44 13.35 5.59 13.01 6.05 12.8C6.12 12.28 6.33 11.93 6.56 11.73C4.78 11.53 2.92 10.84 2.92 7.78C2.92 6.91 3.23 6.19 3.74 5.63C3.66 5.43 3.38 4.61 3.82 3.51C3.82 3.51 4.49 3.3 6.02 4.33C6.66 4.15 7.34 4.06 8.02 4.06C8.7 4.06 9.38 4.15 10.02 4.33C11.55 3.29 12.22 3.51 12.22 3.51C12.66 4.61 12.38 5.43 12.3 5.63C12.81 6.19 13.12 6.9 13.12 7.78C13.12 10.85 11.25 11.53 9.47 11.73C9.76 11.98 10.01 12.46 10.01 13.21C10.01 14.28 10 15.14 10 15.41C10 15.62 10.15 15.87 10.55 15.79C13.71 14.73 16 11.73 16 8.2C16 3.78 12.42 0.2 8 0.2Z"
+        d="M9.4 16V8.9H11.8L12.2 6H9.4V4.2C9.4 3.35 9.65 2.8 10.85 2.8H12.3V0.2C12.05 0.15 11.2 0.1 10.2 0.1C8.05 0.1 6.6 1.4 6.6 3.8V6H4.2V8.9H6.6V16H9.4Z"
         fill="#FFFFFF"
       />
     </svg>
@@ -277,154 +362,269 @@ function XIcon() {
 
 const socialLinks = [
   { label: "LinkedIn", href: "#", icon: <LinkedInIcon /> },
-  { label: "GitHub", href: "#", icon: <GitHubIcon /> },
   { label: "YouTube", href: "#", icon: <YouTubeIcon /> },
+  { label: "Instagram", href: "#", icon: <InstagramIcon /> },
+  { label: "Facebook", href: "#", icon: <FacebookIcon /> },
   { label: "X", href: "#", icon: <XIcon /> },
 ];
 
+const linkStyle = "transition-colors duration-200 hover:text-[#12e6ea]";
+const container = "mx-auto w-full max-w-[1536px] px-5 sm:px-8";
+
+// Four columns per row, so each row can carry its own divider
+const footerRows = [0, 4, 8, 12].map((i) => footerColumns.slice(i, i + 4));
+
+function FooterWaves() {
+  return (
+    <svg
+      viewBox="0 0 1536 130"
+      preserveAspectRatio="none"
+      fill="none"
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-x-0 bottom-0 h-[130px] w-full"
+    >
+      <defs>
+        <linearGradient id="footer-wave-left" x1="0" x2="1">
+          <stop stopColor="#0fb5d0" stopOpacity="0.55" />
+          <stop offset="1" stopColor="#0fb5d0" stopOpacity="0" />
+        </linearGradient>
+        <linearGradient id="footer-wave-right" x1="0" x2="1">
+          <stop stopColor="#12e6ea" stopOpacity="0" />
+          <stop offset="1" stopColor="#12e6ea" stopOpacity="0.55" />
+        </linearGradient>
+      </defs>
+      <path d="M0 45C180 60 300 120 620 130H0Z" fill="url(#footer-wave-left)" />
+      <path d="M0 95C240 60 420 80 760 130H0Z" fill="url(#footer-wave-left)" opacity="0.5" />
+      <path d="M760 130C1100 120 1300 60 1536 30V130Z" fill="url(#footer-wave-right)" opacity="0.6" />
+      <path d="M960 130C1240 115 1380 95 1536 62V130Z" fill="url(#footer-wave-right)" />
+      <path d="M0 45C180 60 300 120 620 130" stroke="url(#footer-wave-left)" strokeWidth="2" />
+      <path d="M760 130C1100 120 1300 60 1536 30" stroke="url(#footer-wave-right)" strokeWidth="2" />
+    </svg>
+  );
+}
+
 export default function Footer() {
   return (
-    <footer className="w-full bg-azure-9 font-manrope text-white-solid">
-      {/* =========================================================
-          TOP FOOTER
-      ========================================================= */}
-      <section className="border-b border-white-solid/20">
-        <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-8 px-6 py-10 sm:px-10 lg:flex-row lg:items-start lg:justify-between lg:px-[105px]">
-          <div className="flex max-w-[639px] flex-col items-start gap-2 lg:w-[639px]">
-            <Link href="/" aria-label="Zoiko ID home">
-              <Image
-                src="/zoiko-id-logo-footer.webp"
-                alt="Zoiko ID"
-                width={240}
-                height={56}
-                className="h-14 w-60 object-contain"
-              />
-            </Link>
+    <footer className="relative w-full overflow-hidden bg-gradient-to-b from-[#031327] via-[#03182f] to-[#04294a] font-manrope text-white">
+      {/* Brand, social links and call to action */}
+      <div
+        className={`${container} flex flex-col gap-6 py-6 xl:flex-row xl:items-center xl:gap-4 xl:py-5 min-[95rem]:gap-6`}
+      >
+        <Link href="/" aria-label="Zoiko iD home" className="shrink-0">
+          <Image
+            src="/zoiko-id-logo-on-dark.webp"
+            alt="Zoiko iD"
+            width={240}
+            height={56}
+            className="h-auto w-[190px] xl:w-[160px] min-[95rem]:w-[200px]"
+          />
+        </Link>
 
-            <p className="text-sm font-semibold uppercase tracking-wide text-cyan-49 lg:w-[610px] lg:whitespace-nowrap lg:text-[14.4px] lg:leading-normal lg:tracking-[1.152px]">
-              Trusted Identity, Credentials &amp; Delegated Authority
-              Infrastructure
-            </p>
-
-            <p className="max-w-[619px] pt-2 text-base font-normal leading-6 text-white-solid/96 lg:w-[619px] lg:pt-[7.155px] lg:text-[15.2px] lg:leading-[24.32px]">
-              Programmable identity infrastructure for people, organizations,
-              services, machines and AI agents—designed to establish identity,
-              govern bounded authority, respond to changing trust signals and
-              preserve auditable evidence.
-            </p>
-          </div>
-
-          {/* Social Links */}
-          <div className="flex flex-wrap items-center gap-4 lg:w-[312px] lg:content-center lg:pt-6">
-            <p className="pr-2 text-sm font-normal uppercase tracking-wide text-white-solid/96 lg:text-[13.6px] lg:leading-normal lg:tracking-[1.088px]">
-              Follow
-            </p>
-
-            <div className="flex items-center gap-4">
-              {socialLinks.map((social) => (
-                <Link
-                  key={social.label}
-                  href={social.href}
-                  aria-label={social.label}
-                  className="flex size-11 min-w-11 items-center justify-center rounded-md bg-cyan-49/10 outline-1 -outline-offset-1 outline-cyan-49/20 transition-colors duration-200 hover:bg-cyan-49/20"
-                >
-                  {social.icon}
-                </Link>
-              ))}
-            </div>
-          </div>
+        <div className="flex-1 border-white/70 xl:whitespace-nowrap xl:border-l xl:pl-5 min-[95rem]:ml-4 min-[95rem]:pl-10">
+          <p className="text-lg font-bold leading-6 xl:text-base min-[95rem]:text-lg">
+            Trusted identity, credentials &amp; delegated authority
+            infrastructure
+          </p>
+          <p className="mt-0.5 text-[15px] leading-6 xl:text-[13px] min-[87.5rem]:text-sm min-[95rem]:text-[15px]">
+            Identity and verification infrastructure for people, organizations,
+            services, machines and AI agents.
+          </p>
         </div>
-      </section>
 
-      {/* =========================================================
-          FOOTER NAVIGATION
-      ========================================================= */}
-      <section className="border-b border-white-solid/20">
-        <div className="mx-auto grid w-full max-w-[1440px] grid-cols-2 gap-x-6 gap-y-12 px-6 py-12 sm:px-10 md:grid-cols-4 lg:gap-y-[36px] lg:px-[105px] lg:py-[48px]">
-          {footerColumns.map((column, index) => (
-            <div
-              key={column.title}
-              className={`flex min-w-0 flex-col gap-5 ${columnPaddingBottom[index] ?? ""}`}
+        <div className="flex flex-wrap items-center gap-x-10 gap-y-5 xl:shrink-0 xl:flex-nowrap xl:gap-x-4 min-[95rem]:gap-x-10">
+          <div className="flex items-center gap-3 border-white/70 xl:gap-2 xl:border-l xl:pl-4 min-[95rem]:gap-3 min-[95rem]:pl-8">
+            {socialLinks.map((social) => (
+              <Link
+                key={social.label}
+                href={social.href}
+                aria-label={social.label}
+                className="flex size-8 items-center justify-center rounded-md border border-white/70 transition-colors duration-200 hover:border-[#12e6ea] hover:bg-[#12e6ea]/20"
+              >
+                {social.icon}
+              </Link>
+            ))}
+          </div>
+          <Link
+            href="/talk-to-an-expert"
+            className="flex h-9 items-center gap-2 whitespace-nowrap rounded-md bg-[#0ceef2] px-5 text-[15px] xl:px-3 xl:text-sm min-[95rem]:px-5 min-[95rem]:text-[15px] font-bold text-[#04152b] transition-colors duration-200 hover:bg-[#5ff6f8]"
+          >
+            Talk to an expert
+            <ChevronRight size={16} strokeWidth={2.5} aria-hidden />
+          </Link>
+        </div>
+      </div>
+
+      {/* Verification */}
+      <div className="mx-auto w-full max-w-[1536px] px-3 sm:px-6">
+        <section
+          aria-labelledby="footer-verification"
+          className="flex flex-col gap-6 rounded-lg border border-[#2b9db5] bg-gradient-to-r from-[#07405a] via-[#052b47] to-[#06354f] px-4 py-5 sm:px-6 lg:flex-row lg:items-center lg:gap-4 lg:px-4 lg:py-2.5 min-[90rem]:gap-6 min-[90rem]:px-6"
+        >
+          <div className="flex shrink-0 items-center gap-4 text-[#12e6ea] lg:gap-2.5 min-[90rem]:gap-4">
+            <ShieldUser
+              strokeWidth={1.25}
+              aria-hidden
+              className="size-[52px] lg:size-9 min-[90rem]:size-[52px]"
+            />
+            <h2
+              id="footer-verification"
+              className="border-l border-white/60 pl-4 text-2xl font-extrabold uppercase sm:text-[30px] lg:py-4 lg:pl-2.5 lg:text-base xl:text-xl min-[90rem]:pl-4 min-[90rem]:text-[26px] min-[95rem]:text-[30px]"
             >
-              <h3 className="font-dm-serif text-sm font-normal capitalize tracking-tight text-white-solid lg:text-[18px] lg:leading-normal lg:tracking-[0.288px]">
-                {column.title}
-              </h3>
-
-              <ul className="flex flex-col gap-3">
-                {column.links.map((link) => (
-                  <li key={link} className="pb-0.5 pt-[1.5px] lg:pb-[2.11px]">
-                    <Link
-                      href={footerRoutes[link] ?? "#"}
-                      className="text-sm font-normal leading-5 text-white-solid/96 transition-colors duration-200 hover:text-cyan-49 lg:text-[16px] lg:leading-[21.6px]"
-                    >
-                      {link}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* =========================================================
-          OFFICES
-      ========================================================= */}
-      <section className="border-b border-white-solid/20">
-        <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-8 px-6 py-10 sm:px-10 md:flex-row lg:px-[105px]">
-          {offices.map((office, index) => (
-            <address
-              key={office.title}
-              className={`flex min-w-0 flex-1 flex-col gap-2 pl-4 not-italic md:pb-6 lg:pb-0 ${
-                index === 0 ? "lg:pb-[23.05px]" : "lg:min-h-[96px]"
-              }`}
-            >
-              <p className="text-sm font-bold uppercase tracking-wider text-cyan-49 lg:text-[13.6px] lg:leading-normal lg:tracking-[1.36px]">
-                {office.title}
-              </p>
-              <p className="whitespace-pre-wrap text-sm font-normal leading-6 text-white-solid/96 lg:text-[14.4px] lg:leading-[23px]">
-                {office.lines.map((line, lineIndex) => (
-                  <span key={line}>
-                    {line}
-                    {lineIndex < office.lines.length - 1 && <br />}
-                  </span>
-                ))}
-              </p>
-            </address>
-          ))}
-        </div>
-      </section>
-
-      {/* =========================================================
-          BOTTOM FOOTER
-      ========================================================= */}
-      <section className="bg-[rgba(7,20,38,0.02)]">
-        <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-4 px-6 py-6 sm:px-10 lg:gap-[16.01px] lg:px-[125px]">
-          <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-sm font-normal leading-5 text-white-solid/96 lg:text-[13.6px] lg:leading-[19px]">
-            <p>Zoiko iD is a Zoiko Tech Inc. platform.</p>
-            <p>© 2026 Zoiko Tech Inc. All rights reserved.</p>
+              Verification
+            </h2>
           </div>
 
-          <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm font-normal leading-5 text-white-solid/96 lg:gap-3 lg:text-[13.6px] lg:leading-[19px]">
+          <div className="grid flex-1 gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-[repeat(4,auto)] lg:justify-between lg:gap-x-2 min-[90rem]:gap-x-4">
+            {verificationColumns.map((column) => (
+              <div
+                key={column.title}
+                className="flex gap-2.5 border-white/50 lg:gap-1.5 lg:border-l lg:pl-2.5 min-[90rem]:gap-2.5 min-[90rem]:pl-4"
+              >
+                <column.icon
+                  strokeWidth={1.5}
+                  aria-hidden
+                  className="size-6 shrink-0 lg:size-5 min-[90rem]:size-6 text-[#12e6ea]"
+                />
+                <div className="min-w-0">
+                  <h3 className="text-base font-bold leading-6 lg:text-[13px] xl:whitespace-nowrap xl:text-sm min-[90rem]:text-base">
+                    {column.title}
+                  </h3>
+                  <ul className="list-disc pl-3 text-[13px] leading-5 lg:text-[11px] xl:whitespace-nowrap xl:text-xs min-[90rem]:text-[13px] marker:text-[#12e6ea]">
+                    {column.links.map((link) => (
+                      <li key={link}>
+                        <Link
+                          href={footerRoutes[link] ?? "#"}
+                          className={linkStyle}
+                        >
+                          {link}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
+
+      {/* Footer navigation */}
+      <nav aria-label="Footer" className={container}>
+        {footerRows.map((row) => (
+          <div
+            key={row[0].title}
+            className="grid grid-cols-2 gap-x-4 gap-y-7 border-b border-white/40 py-5 last:border-b-0 lg:grid-cols-4 lg:gap-x-0 lg:py-2.5"
+          >
+            {row.map((column) => (
+              <div
+                key={column.title}
+                className="flex min-w-0 flex-col gap-2 border-white/40 sm:flex-row sm:gap-5 lg:border-l lg:pl-6 lg:first:border-l-0 lg:first:pl-2 xl:gap-7 xl:pl-9"
+              >
+                <column.icon
+                  size={30}
+                  strokeWidth={1.5}
+                  aria-hidden
+                  className="shrink-0 text-[#12e6ea]"
+                />
+                <div className="min-w-0">
+                  <h3 className="text-base font-bold leading-6 sm:text-lg">
+                    {column.title}
+                  </h3>
+                  <ul className="mt-0.5 text-sm leading-5">
+                    {column.links.map((link) => (
+                      <li key={link} className="py-1 lg:py-0">
+                        <Link
+                          href={footerRoutes[link] ?? "#"}
+                          className={linkStyle}
+                        >
+                          {link}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ))}
+          </div>
+        ))}
+      </nav>
+
+      {/* Global presence */}
+      <section
+        aria-labelledby="footer-presence"
+        className="border-y border-[#4d8ba3]"
+      >
+        <div
+          className={`${container} flex flex-col gap-6 py-6 xl:flex-row xl:items-center xl:gap-4 xl:py-5 min-[95rem]:gap-6`}
+        >
+          <div className="flex shrink-0 items-center gap-3 text-[#12e6ea] xl:gap-2 min-[90rem]:gap-3">
+            <Globe
+              strokeWidth={1.5}
+              aria-hidden
+              className="size-[42px] xl:size-8 min-[90rem]:size-[42px]"
+            />
+            <h2
+              id="footer-presence"
+              className="text-2xl font-bold uppercase leading-[26px] xl:text-lg xl:leading-5 min-[90rem]:text-2xl min-[90rem]:leading-[26px]"
+            >
+              Global <br className="hidden xl:block" />
+              Presence
+            </h2>
+          </div>
+
+          <div className="grid flex-1 gap-x-4 gap-y-6 sm:grid-cols-2 xl:grid-cols-[repeat(4,auto)] xl:justify-between xl:gap-x-2">
+            {offices.map((office) => (
+              <address
+                key={office.title}
+                className="flex gap-2 border-white/60 not-italic xl:gap-1.5 xl:whitespace-nowrap xl:border-l xl:pl-2.5 min-[95rem]:gap-2 min-[95rem]:pl-4"
+              >
+                <MapPin
+                  aria-hidden
+                  className="size-[22px] shrink-0 xl:size-[18px] min-[95rem]:size-[22px] fill-[#12e6ea] text-[#12e6ea] [&>circle]:fill-[#03182f]"
+                />
+                <div className="min-w-0">
+                  <p className="text-xs font-bold uppercase leading-5 text-[#12e6ea] xl:text-[10px] min-[90rem]:text-[11px] min-[95rem]:text-xs">
+                    {office.title}
+                  </p>
+                  <p className="text-[13px] leading-5 xl:text-[11px] min-[90rem]:text-xs min-[95rem]:text-[13px]">
+                    {office.lines.map((line) => (
+                      <span key={line} className="block">
+                        {line}
+                      </span>
+                    ))}
+                  </p>
+                </div>
+              </address>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Copyright and legal links */}
+      <div className="relative pb-20 pt-4">
+        <FooterWaves />
+        <div className={`${container} relative text-center text-[13px] leading-5`}>
+          <p>
+            © 2026 Zoiko Tech Inc. A Zoiko Group company. All rights reserved.
+          </p>
+          <ul className="mt-1.5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5">
             {legalLinks.map((link, index) => (
-              <li key={link} className="flex items-center gap-3">
+              <li key={link} className="flex items-center gap-4">
                 {index > 0 && (
                   // Separators only when the links fit on one line
-                  <span aria-hidden="true" className="hidden w-4 text-center lg:inline-block">
-                    •
-                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="hidden size-1 rounded-full bg-[#12e6ea] lg:block"
+                  />
                 )}
-                <Link
-                  href={footerRoutes[link] ?? "#"}
-                  className="transition-colors duration-200 hover:text-cyan-49"
-                >
+                <Link href={footerRoutes[link] ?? "#"} className={linkStyle}>
                   {link}
                 </Link>
               </li>
             ))}
           </ul>
         </div>
-      </section>
+      </div>
     </footer>
   );
 }

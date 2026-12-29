@@ -2,7 +2,6 @@ export type NavLink = { label: string; href: string; accent?: boolean };
 export type Group = { heading: string; indent?: boolean; cols: NavLink[][] };
 export type Menu = {
   label: string;
-  width: number;
   groups: Group[];
   footer?: NavLink[];
 };
@@ -17,7 +16,6 @@ const col = (...items: string[]): NavLink[] =>
 export const menus: Menu[] = [
   {
     label: "Platform",
-    width: 1180,
     groups: [
       {
         heading: "Identity & access",
@@ -63,94 +61,7 @@ export const menus: Menu[] = [
     footer: col("*Explore the platform", "Platform architecture"),
   },
   {
-    label: "Solution",
-    width: 1180,
-    groups: [
-      {
-        heading: "By use case / identity type",
-        indent: true,
-        cols: [
-          col(
-            "Verified onboarding|/solutions-verified-onboarding",
-            "KYC onboarding",
-            "KYB onboarding",
-            "B2B SaaS identity|/b2b-saas",
-            "Customer & user access|/customer-user-access",
-          ),
-          col(
-            "Workforce & enterprise access|/workforce-enterprise",
-            "Delegated third-party access|/third-party-access",
-            "AI agent security|/ai-agent-security",
-            "Regulated services|/solutions-regulated-services",
-          ),
-        ],
-      },
-      {
-        heading: "By industry",
-        indent: true,
-        cols: [
-          col(
-            "Financial services & fintech",
-            "Healthcare",
-            "Government & public sector",
-            "Education & credentials",
-          ),
-          col(
-            "Telecom & mobility",
-            "Marketplaces & e-commerce",
-            "Legal & professional services",
-            "*Explore all solutions",
-          ),
-        ],
-      },
-    ],
-  },
-  {
-    label: "Developers",
-    width: 1180,
-    groups: [
-      {
-        heading: "Build & integrate",
-        indent: true,
-        cols: [
-          col(
-            "Developer overview|/overview",
-            "Documentation|/documentation",
-            "API reference|/api-reference",
-            "SDKs & libraries|/docs#api-sdk",
-          ),
-          col(
-            "Quickstarts|/quickstarts",
-            "Integration catalog|/apis-integrations",
-            "Standards & interoperability|/standards-interoperability",
-          ),
-        ],
-      },
-      {
-        heading: "Test & operate",
-        indent: true,
-        cols: [
-          col(
-            "Developer sandbox|/sandbox",
-            "Webhooks & events|/webhooks-events",
-            "Integration operations|/integrations-operate",
-          ),
-          col(
-            "API errors & troubleshooting",
-            "Changelog|/changelog",
-            "Developer support|/help-support",
-          ),
-        ],
-      },
-    ],
-    footer: col(
-      "*View documentation|/documentation",
-      "Explore sandbox|/sandbox",
-    ),
-  },
-  {
     label: "Verification",
-    width: 1180,
     groups: [
       {
         heading: "Individual verification",
@@ -209,8 +120,91 @@ export const menus: Menu[] = [
     ),
   },
   {
+    label: "Solutions",
+    groups: [
+      {
+        heading: "By use case / identity type",
+        indent: true,
+        cols: [
+          col(
+            "Verified onboarding|/solutions-verified-onboarding",
+            "KYC onboarding",
+            "KYB onboarding",
+            "B2B SaaS identity|/b2b-saas",
+            "Customer & user access|/customer-user-access",
+          ),
+          col(
+            "Workforce & enterprise access|/workforce-enterprise",
+            "Delegated third-party access|/third-party-access",
+            "AI agent security|/ai-agent-security",
+            "Regulated services|/solutions-regulated-services",
+          ),
+        ],
+      },
+      {
+        heading: "By industry",
+        indent: true,
+        cols: [
+          col(
+            "Financial services & fintech",
+            "Healthcare",
+            "Government & public sector",
+            "Education & credentials",
+          ),
+          col(
+            "Telecom & mobility",
+            "Marketplaces & e-commerce",
+            "Legal & professional services",
+            "*Explore all solutions",
+          ),
+        ],
+      },
+    ],
+  },
+  {
+    label: "Developers",
+    groups: [
+      {
+        heading: "Build & integrate",
+        indent: true,
+        cols: [
+          col(
+            "Developer overview|/overview",
+            "Documentation|/documentation",
+            "API reference|/api-reference",
+            "SDKs & libraries|/docs#api-sdk",
+          ),
+          col(
+            "Quickstarts|/quickstarts",
+            "Integration catalog|/apis-integrations",
+            "Standards & interoperability|/standards-interoperability",
+          ),
+        ],
+      },
+      {
+        heading: "Test & operate",
+        indent: true,
+        cols: [
+          col(
+            "Developer sandbox|/sandbox",
+            "Webhooks & events|/webhooks-events",
+            "Integration operations|/integrations-operate",
+          ),
+          col(
+            "API errors & troubleshooting",
+            "Changelog|/changelog",
+            "Developer support|/help-support",
+          ),
+        ],
+      },
+    ],
+    footer: col(
+      "*View documentation|/documentation",
+      "Explore sandbox|/sandbox",
+    ),
+  },
+  {
     label: "Trust",
-    width: 1180,
     groups: [
       {
         heading: "Security & resilience",
@@ -255,7 +249,6 @@ export const menus: Menu[] = [
   },
   {
     label: "Resources",
-    width: 1180,
     groups: [
       {
         heading: "Knowledge & insights",
@@ -302,22 +295,17 @@ export const menus: Menu[] = [
       },
     ],
   },
-  {
-    label: "Pricing",
-    width: 314,
-    groups: [
-      {
-        heading: "Pricing",
-        indent: true,
-        cols: [
-          col(
-            "Price overview|/pricing-overview",
-            "Enterprise|/enterprise",
-            "Platform & usage model|/platform-usage-model",
-          ),
-        ],
-      },
-    ],
-    footer: col("*Talk to Sales|/talk-to-sales"),
-  },
 ];
+
+export const pricingLink: NavLink = {
+  label: "Pricing",
+  href: "/pricing-overview",
+};
+
+// Top bar links; also listed at the end of the mobile menu
+export const utilityLinks = {
+  verificationHelp: { label: "Verification help", href: "/help-support" },
+  helpCenter: { label: "Help Center", href: "/help-support" },
+  systemStatus: { label: "System Status", href: "/availability-status" },
+  signIn: { label: "Sign in", href: "#" },
+} satisfies Record<string, NavLink>;

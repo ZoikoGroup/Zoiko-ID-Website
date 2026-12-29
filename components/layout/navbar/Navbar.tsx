@@ -3,11 +3,19 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, Menu as MenuIcon, X } from "lucide-react";
-import { menus } from "./data";
+import {
+  ChevronDown,
+  ChevronRight,
+  Menu as MenuIcon,
+  MessageSquare,
+  X,
+} from "lucide-react";
+import { menus, pricingLink, type Menu } from "./data";
 import MegaMenu from "./MegaMenu";
 import MobileMenu from "./MobileMenu";
+import TopBar from "./TopBar";
 
 const dropdown = {
   hidden: { opacity: 0, y: -10 },
@@ -15,21 +23,25 @@ const dropdown = {
   exit: { opacity: 0, y: -8, transition: { duration: 0.15, ease: "easeIn" } },
 } as const;
 
-const textLink = "whitespace-nowrap transition-colors hover:text-[#2563eb]";
+const navItem =
+  "relative flex h-10 items-center gap-2.5 whitespace-nowrap rounded-lg px-3 text-base font-semibold transition-colors min-[87.5rem]:px-5";
+const navItemOn =
+  "bg-gradient-to-r from-[#a9f5f8] to-[#d3fdff] after:absolute after:inset-x-3 after:bottom-0 after:h-[3px] after:bg-[#0b45b5] min-[87.5rem]:after:inset-x-5";
+
+const contains = (menu: Menu, pathname: string) =>
+  menu.groups.some((group) =>
+    group.cols.flat().some((link) => link.href.split("#")[0] === pathname),
+  );
 
 export default function Navbar() {
   const [active, setActive] = useState<string | null>(null);
   const [mobile, setMobile] = useState(false);
-  const [anchor, setAnchor] = useState(0);
+  const pathname = usePathname();
   const header = useRef<HTMLElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-  const open = (label: string | null, el?: HTMLElement) => {
+  const open = (label: string | null) => {
     clearTimeout(timer.current);
-    if (el) {
-      const box = el.getBoundingClientRect();
-      setAnchor(box.left + box.width / 2);
-    }
     setActive(label);
   };
 
@@ -56,118 +68,121 @@ export default function Navbar() {
   };
 
   const current = menus.find((menu) => menu.label === active);
-  const small = !!current && current.width < 600;
+  // The open menu is highlighted; otherwise the section of the current page
+  const highlighted =
+    active ?? menus.find((menu) => contains(menu, pathname))?.label;
 
   return (
-    <header
-      ref={header}
-      onClick={closeOnLink}
-      onMouseEnter={() => clearTimeout(timer.current)}
-      onMouseLeave={scheduleClose}
-      onKeyDown={(e) => e.key === "Escape" && open(null)}
-      className="sticky top-0 z-50 w-full bg-white font-manrope text-[#0e1b36]"
-    >
-      <div className="mx-auto flex h-20 max-w-[1500px] items-center justify-between px-5 xl:px-6 min-[1500px]:px-0">
-        <Link href="/" aria-label="Zoiko ID home" onMouseEnter={scheduleClose}>
-          <Image
-            src="/zoiko-id-logo.webp"
-            alt="Zoiko ID"
-            width={137}
-            height={32}
-            priority
-            className="h-8 w-[137px] object-contain"
-          />
-        </Link>
+    <>
+      <TopBar />
+      <header
+        ref={header}
+        onClick={closeOnLink}
+        onMouseEnter={() => clearTimeout(timer.current)}
+        onMouseLeave={scheduleClose}
+        onKeyDown={(e) => e.key === "Escape" && open(null)}
+        className="sticky top-0 z-50 w-full bg-white font-manrope text-[#0a1428] shadow-[0_1px_0_rgba(10,20,40,0.08)]"
+      >
+        <div className="mx-auto flex h-16 max-w-[1500px] items-center justify-between gap-4 px-5 xl:px-6">
+          <div
+            className="flex items-center xl:border-r xl:border-[#c3ccd9] xl:pr-6 min-[87.5rem]:pr-9"
+            onMouseEnter={scheduleClose}
+          >
+            <Link href="/" aria-label="Zoiko iD home">
+              <Image
+                src="/zoiko-id-logo-footer.webp"
+                alt="Zoiko iD"
+                width={240}
+                height={56}
+                preload
+                className="h-10 w-[172px] object-contain min-[87.5rem]:w-[190px]"
+              />
+            </Link>
+          </div>
 
-        <nav
-          aria-label="Main"
-          className="hidden items-center gap-5 xl:flex min-[1440px]:gap-7 min-[1600px]:gap-9"
-        >
-          {menus.map((menu) => {
-            const on = active === menu.label;
-            return (
-              <button
-                key={menu.label}
-                type="button"
-                aria-expanded={on}
-                onMouseEnter={(e) => open(menu.label, e.currentTarget)}
-                onClick={(e) => {
-                  const touch = window.matchMedia("(hover: none)").matches;
-                  open(on && touch ? null : menu.label, e.currentTarget);
-                }}
-                className={`flex h-20 items-center gap-2.5 whitespace-nowrap text-base font-medium transition-colors hover:text-[#2563eb] ${on ? "text-[#2563eb]" : ""}`}
-              >
-                <span className={on ? "font-bold" : ""}>{menu.label}</span>
-                <ChevronDown
-                  size={16}
-                  strokeWidth={1.5}
-                  className={`transition-transform duration-200 ${on ? "rotate-180" : ""}`}
-                />
-              </button>
-            );
-          })}
-        </nav>
+          <nav
+            aria-label="Main"
+            className="hidden flex-1 items-center justify-between xl:flex"
+          >
+            {menus.map((menu) => {
+              const on = active === menu.label;
+              return (
+                <button
+                  key={menu.label}
+                  type="button"
+                  aria-expanded={on}
+                  onMouseEnter={() => open(menu.label)}
+                  onClick={() => {
+                    const touch = window.matchMedia("(hover: none)").matches;
+                    open(on && touch ? null : menu.label);
+                  }}
+                  className={`${navItem} ${highlighted === menu.label ? navItemOn : ""}`}
+                >
+                  {menu.label}
+                  <ChevronDown
+                    size={16}
+                    strokeWidth={1.75}
+                    aria-hidden
+                    className={`transition-transform duration-200 ${on ? "rotate-180" : ""}`}
+                  />
+                </button>
+              );
+            })}
+            <Link
+              href={pricingLink.href}
+              onMouseEnter={scheduleClose}
+              className={`${navItem} ${!active && pathname === pricingLink.href ? navItemOn : "hover:text-[#0b45b5]"}`}
+            >
+              {pricingLink.label}
+            </Link>
+          </nav>
 
-        <div
-          className="hidden items-center gap-4 text-base font-medium xl:flex"
-          onMouseEnter={scheduleClose}
-        >
-          <Link href="/documentation" className={textLink}>
-            Docs
-          </Link>
-          <Link href="#" className={textLink}>
-            Sign in
-          </Link>
           <Link
             href="/talk-to-an-expert"
-            className="ml-1 flex h-12 items-center whitespace-nowrap rounded-lg bg-gradient-to-br from-[#2a6cf0] to-[#1d4ed8] px-6 font-semibold text-white shadow-[0_8px_20px_rgba(37,99,235,0.30)] hover:opacity-90"
+            onMouseEnter={scheduleClose}
+            className="hidden h-10 items-center gap-2 whitespace-nowrap rounded-md bg-[#0ceef2] px-4 text-base font-bold text-[#04152b] transition-colors hover:bg-[#5ff6f8] xl:flex min-[87.5rem]:px-5"
           >
+            <MessageSquare size={18} aria-hidden />
             Talk to an expert
+            <ChevronRight size={16} strokeWidth={2.5} aria-hidden />
           </Link>
+
+          <button
+            type="button"
+            aria-label="Toggle menu"
+            aria-expanded={mobile}
+            onClick={() => setMobile(!mobile)}
+            className="p-2 xl:hidden"
+          >
+            {mobile ? <X /> : <MenuIcon />}
+          </button>
         </div>
 
-        <button
-          type="button"
-          aria-label="Toggle menu"
-          aria-expanded={mobile}
-          onClick={() => setMobile(!mobile)}
-          className="p-2 xl:hidden"
-        >
-          {mobile ? <X /> : <MenuIcon />}
-        </button>
-      </div>
+        {mobile && (
+          <div className="absolute inset-x-0 top-full shadow-lg xl:hidden">
+            <MobileMenu />
+          </div>
+        )}
 
-      {mobile && (
-        <div className="absolute inset-x-0 top-full shadow-lg xl:hidden">
-          <MobileMenu />
-        </div>
-      )}
-
-      <div className="pointer-events-none absolute inset-x-0 top-full hidden xl:block">
-        <AnimatePresence>
-          {current && (
-            <motion.div
-              key={current.label}
-              variants={dropdown}
-              initial="hidden"
-              animate="show"
-              exit="exit"
-              className={`absolute top-0 ${small ? "" : "inset-x-0 flex justify-center px-6"}`}
-              style={small ? { left: anchor - current.width / 2 } : undefined}
-            >
-              <div
-                className="pointer-events-auto w-full pt-2"
-                style={{
-                  maxWidth: current.width,
-                  minWidth: small ? current.width : undefined,
-                }}
+        <div className="pointer-events-none absolute inset-x-0 top-full hidden xl:block">
+          <AnimatePresence>
+            {current && (
+              <motion.div
+                key={current.label}
+                variants={dropdown}
+                initial="hidden"
+                animate="show"
+                exit="exit"
+                className="absolute inset-x-0 top-0 flex justify-center px-6"
               >
-                <MegaMenu menu={current} />
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-    </header>
+                <div className="pointer-events-auto w-full max-w-[1180px] pt-2">
+                  <MegaMenu menu={current} />
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      </header>
+    </>
   );
 }
